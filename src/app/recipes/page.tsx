@@ -225,7 +225,57 @@ export default function RecipesPage() {
         })}
       </div>
 
+      {selected !== null && (
+        <div ref={detailsRef} className="rounded-2xl border bg-card overflow-hidden shadow-lg scroll-mt-24">
+          <div className="relative h-48 md:h-64 overflow-hidden">
+            <img
+              src={recipes[selected].image}
+              alt={recipes[selected].name}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+            <div className="absolute bottom-5 left-5 md:left-8">
+              <h2 className="text-3xl font-black mb-2">{recipes[selected].name}</h2>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <span className="bg-background/80 px-3 py-1 rounded-full">{recipes[selected].time}</span>
+                <span className="bg-background/80 px-3 py-1 rounded-full">{recipes[selected].difficulty}</span>
+                <span className="bg-background/80 px-3 py-1 rounded-full">{recipes[selected].servings} servings</span>
+                <span className="bg-background/80 px-3 py-1 rounded-full">{recipes[selected].cuisine}</span>
+              </div>
+            </div>
+          </div>
 
+          <div className="p-6 md:p-10">
+            <Separator className="mb-8" />
+            <div className="grid md:grid-cols-5 gap-8">
+              <div className="md:col-span-2">
+                <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Ingredients</h3>
+                <ul className="space-y-2">
+                  {recipes[selected].ingredients.map((ing, i) => (
+                    <li key={i} className="flex items-center gap-3 text-sm bg-secondary/50 rounded-lg px-3 py-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      {ing}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="md:col-span-3">
+                <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground mb-4">Steps</h3>
+                <ol className="space-y-4">
+                  {recipes[selected].steps.map((step, i) => (
+                    <li key={i} className="flex gap-3 text-sm">
+                      <span className="shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+                        {i + 1}
+                      </span>
+                      <span className="pt-1">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
